@@ -1,330 +1,423 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>رزومه محمد عباسی</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohammad Abbasi | AI Engineer & Researcher</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary: #38bdf8;
+            --accent: #818cf8;
+            --border-color: #334155;
+        }
+
+        [data-theme="light"] {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-color: #0f172a;
+            --text-muted: #64748b;
+            --primary: #0284c7;
+            --accent: #4f46e5;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
         body {
-            font-family: 'XB Niloofar', 'Times New Roman', Times, serif;
-            margin: 20px;
+            background-color: var(--bg-color);
+            color: var(--text-color);
             line-height: 1.6;
-            color: #333;
+            padding-bottom: 50px;
         }
-        a {
-            color: #1a0dab;
+
+        /* Header / Navbar */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            position: sticky;
+            top: 0;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        [data-theme="light"] header {
+            background: rgba(248, 250, 252, 0.8);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        nav a {
+            color: var(--text-color);
             text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
         }
-        a:hover {
-            text-decoration: underline;
+
+        nav a:hover {
+            color: var(--primary);
         }
-        .header {
-            text-align: center;
+
+        .theme-toggle {
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 1.2rem;
+            margin-left: 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 80px 8%;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .hero-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .hero-text h2 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .hero-text p {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .hero-img-container {
+            position: relative;
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid var(--primary);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin: 60px 0 30px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Experience Timeline */
+        .timeline {
+            border-left: 2px solid var(--primary);
+            padding-left: 20px;
+            margin-left: 10px;
+        }
+
+        .timeline-item {
+            position: relative;
             margin-bottom: 40px;
         }
-        .header .name {
-            font-size: 2.5em;
-            font-weight: bold;
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -26px;
+            top: 5px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--primary);
         }
-        .header .contact-info {
-            margin-top: 10px;
-            font-size: 1em;
+
+        .card {
+            background: var(--card-bg);
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
         }
-        .section {
-            margin-bottom: 30px;
+
+        .card h3 {
+            font-size: 1.3rem;
         }
-        .section-title {
-            color: gray;
-            font-size: 1.5em;
-            border-bottom: 2px solid #ddd;
-            padding-bottom: 5px;
+
+        .card .role {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .card .date {
+            font-size: 0.85rem;
+            color: var(--text-muted);
             margin-bottom: 15px;
         }
-        .subsection-title {
-            font-weight: bold;
-            font-size: 1.2em;
-            margin-top: 15px;
+
+        .card ul {
+            list-style-position: inside;
+            color: var(--text-muted);
         }
-        ul {
-            list-style-type: disc;
-            padding-right: 20px;
-        }
-        .two-column {
-            display: flex;
+
+        /* AI & Image Section */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 20px;
         }
-        .column-left, .column-right {
-            flex: 1;
+
+        .photo-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
         }
-        .skills, .interests {
-            font-size: 0.95em;
+
+        .photo-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
         }
-        .last-updated {
-            text-align: right;
-            font-size: 0.9em;
-            color: #666;
+
+        .photo-card .content {
+            padding: 20px;
         }
-        hr {
-            border: none;
-            border-top: 1px solid #ddd;
-            margin: 40px 0;
+
+        /* Skills Tags */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 80px;
+            color: var(--text-muted);
+        }
+
+        .socials a {
+            color: var(--text-color);
+            font-size: 1.5rem;
+            margin: 0 10px;
         }
     </style>
 </head>
 <body>
 
-    <div class="last-updated">
-        آخرین به‌روزرسانی: December 26, 2024
-    </div>
+    <header>
+        <div class="logo">Mohammad.AI</div>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#experience">Experience</a>
+            <a href="#skills">Skills</a>
+            <a href="#education">Education</a>
+            <button class="theme-toggle" id="themeToggle"><i class="fas me-moon"></i></button>
+        </nav>
+    </header>
 
-    <div class="header">
-        <div class="name">محمد عباسی</div>
-        <div class="contact-info">
-            وب‌سایت: <a href="http://zilabs.ir">http://zilabs.ir</a> | شماره تماس: 00989106091633<br>
-            <a href="mailto:absi1377@hotmail.com">absi1377@hotmail.com</a> | 
-            <a href="https://www.linkedin.com/in/ma14ch">محمد عباسی چهارده چریک (لینکدین)</a> | 
-            گیت‌هاب: <a href="https://github.com/ma14ch">ma14ch</a>
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Mohammad Abbasi</h1>
+            <h2>AI Engineer & Research Scientist</h2>
+            <p>PhD Candidate in AI at Tarbiat Modares University. Specializing in Large Language Models (LLMs), RAG Architectures, Agentic Systems, and Speech Processing.</p>
+            <a href="mailto:absi1377@hotmail.com" class="btn"><i class="fas fa-envelope"></i> Contact Me</a>
         </div>
-    </div>
+        <div class="hero-img-container">
+            <!-- Replace with image 1: Formal Profile Picture -->
+            <img src="-2147483648_-210224.jpg" alt="Mohammad Abbasi">
+        </div>
+    </section>
 
-    <div class="two-column">
-        <!-- ستون سمت چپ -->
-        <div class="column-left">
-            <!-- تجربه کاری -->
-            <div class="section">
-                <div class="section-title">تجربه کاری</div>
-
-                <!-- زی‌لبز | دانشمند داده -->
-                <div>
-                    <div class="subsection-title">زی‌لبز | دانشمند داده</div>
-                    <div>فروردین ۱۴۰۳ – اکنون | تهران، ایران، زی‌لبز</div>
+    <div class="container">
+        
+        <!-- Experience Section -->
+        <h2 class="section-title" id="experience"><i class="fas fa-briefcase"></i> Work Experience</h2>
+        <div class="timeline">
+            
+            <div class="timeline-item">
+                <div class="card">
+                    <h3>Faragostar</h3>
+                    <div class="role">AI Engineer</div>
+                    <div class="date">Apr 2025 - Present | Tehran, Iran</div>
                     <ul>
-                        <li>چت‌بات صوت به صوت فارسی (موجود در گیت‌هاب)</li>
-                        <li>سیستم پیشنهاددهنده کلان‌داده با استفاده از TwoTower, DeepFM و ...</li>
-                        <li>سیستم پیشنهاد‌دهنده غذای سالم بر اساس دانش تغذیه‌ای</li>
-                        <li>مروری بر سیستم‌های پیشنهاددهنده غذا</li>
-                        <li>پیش‌پردازش کلان‌داده برای اهداف یادگیری عمیق و ماشین</li>
-                        <li>آپاچی سرور، اس کیو ال سرور، انجین ایکس، مدیریت پی اچ پی، کلاد فلیر،...</li>
-                        <li>...</li>
-                    </ul>
-                </div>
-
-                <!-- گروه صنعتی انتخاب | کارشناس هوش مصنوعی -->
-                <div>
-                    <div class="subsection-title">گروه صنعتی انتخاب | کارشناس هوش مصنوعی</div>
-                    <div>آبان ۱۴۰۲ – فروردین ۱۴۰۳ | اصفهان، ایران، SnowaTec</div>
-                    <ul>
-                        <li>RAG برای راهنماهای دستورالعمل</li>
-                        <li>سیستم پیشنهاددهنده غذا با استفاده از تلگرام‌بات (در گیت‌هاب موجود است)</li>
-                        <li>استخراج ویژگی و شناسایی موجودیت‌های نامی با تنظیم دقیق مدل‌های زبانی</li>
-                        <li>تولید متن و استخراج ویژگی با استفاده از مدل‌های زبان بزرگ</li>
-                        <li>ساخت مدل‌های ترجمه با استفاده از ترنسفورمرها (در گیت‌هاب موجود است)</li>
-                        <li>توسعه سیستم پیشنهاد دهنده غذا مبتنی بر مواد غذایی</li>
-                        <li>ASR، TTS، مدل‌های زبان بزرگ و هوش مصنوعی مولد با استفاده از NVIDIA™ NEMO</li>
-                        <li>جمع‌آوری و تحلیل نظرات کاربران محصولات دیجی‌کالا و آمازون (در گیت‌هاب موجود است)</li>
-                        <li>...</li>
-                    </ul>
-                </div>
-
-                <!-- گروه صنعتی انتخاب | کارشناس پایش تکنولوژی -->
-                <div>
-                    <div class="subsection-title">گروه صنعتی انتخاب | کارشناس پایش تکنولوژی</div>
-                    <div>شهریور ۱۴۰۱ – آبان ۱۴۰۲ | اصفهان، ایران، SnowaTec</div>
-                    <ul>
-                        <li>نظارت بر مراکز هوش مصنوعی شرکت‌های مرتبط با لوازم خانگی (بوش، سامسونگ، ال‌جی و غیره)</li>
-                        <li>بررسی ساختار پلتفرم هوش مصنوعی و خدمات آنلاین شرکت‌های برجسته لوازم خانگی</li>
-                        <li>جستجوی پتنت</li>
-                        <li>مقایسه لوازم خانگی هوشمند و روندهای آینده</li>
-                        <li>بنچ مارک محصولات حوزه لوازم خانگی</li>
-                        <li>پایش ابزار های هوش مصنوعی در حوزه سازمانی</li>
-                        <li>...</li>
-                    </ul>
-                </div>
-
-                <!-- ایران اسمارتک | تولیدکننده محتوا و طراح وب‌سایت -->
-                <div>
-                    <div class="subsection-title">ایران اسمارتک | تولیدکننده محتوا و طراح وب‌سایت</div>
-                    <div>۱۴۰۰ – ۱۴۰۱ | اصفهان، ایران</div>
-                    <ul>
-                        <li>طراحی عناصر و پوسترها با فتوشاپ</li>
-                        <li>توسعه‌دهنده وب‌سایت با استفاده از وردپرس</li>
-                    </ul>
-                </div>
-
-                <!-- فردا سنجش سرمایه (FSSco.) | طراح وب‌سایت -->
-                <div>
-                    <div class="subsection-title">فردا سنجش سرمایه (FSSco.) | طراح وب‌سایت</div>
-                    <div>۱۳۹۴ – ۱۳۹۵ | اصفهان، ایران</div>
-                    <ul>
-                        <li>توسعه‌دهنده وب‌سایت با استفاده از وردپرس</li>
+                        <li>Developed letter-authoring & RAG chatbots for document automation using n8n and LangGraph.</li>
+                        <li>Deployed LLMs (Qwen, LLaMA, Gemma) on Docker, Ollama, and VLLM infrastructure.</li>
+                        <li>Implemented AgentCore and Agentic Systems with Long-Term Memory capabilities.</li>
+                        <li>Fine-tuned Persian Speech models (Mana TTS & ASR).</li>
                     </ul>
                 </div>
             </div>
 
-            <!-- تحصیلات -->
-            <div class="section">
-                <div class="section-title">تحصیلات</div>
-
-                <!-- دانشگاه اصفهان | کارشناسی ارشد هوش مصنوعی -->
-                <div>
-                    <div class="subsection-title">دانشگاه اصفهان | کارشناسی ارشد هوش مصنوعی</div>
-                    <div>1401 – 1403 | اصفهان، ایران</div>
+            <div class="timeline-item">
+                <div class="card">
+                    <h3>Demis</h3>
+                    <div class="role">AI Specialist</div>
+                    <div class="date">Feb 2025 - Apr 2025 | Isfahan, Iran</div>
                     <ul>
-                        <li>الگوریتم‌های پیشرفته، نظریه محاسبات پیشرفته، هوش مصنوعی پیشرفته، یادگیری ماشین، مبانی نظری رمزنگاری، داده‌کاوی محاسباتی، یادگیری عمیق</li>
-                        <li>سیستم پیشنهاددهنده غذا از با استفاده از داده‌کاوی عادت های تغذیه ای کاربران (پایان‌نامه)</li>
-                    </ul>
-                </div>
-
-                <!-- دانشگاه اصفهان | کارشناسی علوم کامپیوتر -->
-                <div>
-                    <div class="subsection-title">دانشگاه اصفهان | کارشناسی علوم کامپیوتر</div>
-                    <div>1396 – 1401 | اصفهان، ایران</div>
-                    <ul>
-                        <li>مبانی کامپیوتر و برنامه‌نویسی، برنامه‌نویسی پیشرفته، مبانی علوم ریاضی، ریاضیات عمومی 1 و 2، اصول سیستم‌های کامپیوتری، مبانی ترکیبیات، مبانی ماتریس‌ها و جبر خطی، مبانی منطق و نظریه مجموعه‌ها، مبانی تحلیل عددی، اصول سیستم‌عامل‌ها، طراحی و تحلیل الگوریتم‌ها، پایگاه داده‌ها، مبانی احتمال، معادلات دیفرانسیل، بهینه‌سازی خطی، نظریه محاسبات، مبانی جبر، رمزنگاری، نظریه کدگذاری، لاتک، متلب، موضوعات خاص در علوم کامپیوتر (هوش مصنوعی)، مدارهای منطقی</li>
+                        <li>Built speech-to-text models and AI-powered medical assistant platforms.</li>
                     </ul>
                 </div>
             </div>
 
-            <!-- افتخارات و مقالات -->
-            <div class="section">
-                <div class="section-title">افتخارات و مقالات</div>
-                <ul>
-                    <li>۱۵ درصد برتر ورودی هنگام فارغ التحصیلی در مقطع کارشناسی | دانشگاه اصفهان</li>
-                    <li>سیستم پیشنهاددهنده غذای سالم از طریق داده‌کاوی عادت های تغذیه‌ای کاربران | ۱۵‌امین کنفرانس بین المللی فنآوری اطلاعات و دانش (IKT)</li>
-                </ul>
+            <div class="timeline-item">
+                <div class="card">
+                    <h3>Entekhab Industrial Group (Snowa Tec)</h3>
+                    <div class="role">AI Specialist & Technology Monitoring Specialist</div>
+                    <div class="date">Sep 2022 - Apr 2024 | Isfahan, Iran</div>
+                    <ul>
+                        <li>Developed food recommender systems and RAG pipelines for instruction manuals.</li>
+                        <li>Designed fine-tuning pipelines using NVIDIA NeMo for ASR, TTS, and LLMs.</li>
+                        <li>Benchmarked smart home appliances, IoT AI systems, and monitored enterprise AI tools.</li>
+                    </ul>
+                </div>
             </div>
 
-            <!-- دوره های گذرانده شده -->
-            <div class="section">
-                <div class="section-title">دوره های گذرانده شده</div>
-                <ul>
-                    <li>گیت - GreatLearning (دارای گواهینامه)</li>
-                    <li>هکاتون LLM - Quera (دارای گواهینامه)</li>
-                    <li>مبانی علم داده و داده‌کاوی - Lynda</li>
-                    <li>برنامه‌نویسی R از مبتدی تا پیشرفته همراه با تمرینات واقعی - Udemy</li>
-                    <li>یادگیری برنامه‌نویسی پیشرفته پایتون 2020 - Udemy</li>
-                    <li>CS50AI 2023 - دانشگاه هاروارد</li>
-                </ul>
-            </div>
+        </div>
 
-            <!-- کتاب های مطالعه شده -->
-            <div class="section">
-                <div class="section-title">کتاب های مطالعه شده</div>
-                <ul>
-                    <li>داده‌کاوی: مفاهیم و تکنیک‌ها (تألیف Jiawei Han)</li>
-                    <li>مقدمه‌ای بر الگوریتم‌ها (CLRS)</li>
-                    <li>هوش مصنوعی - رویکردی مدرن (2010, Prentice Hall)</li>
-                    <li>سیستم‌های پشتیبانی تصمیم برای هوش تجاری، ویرایش دوم (2010, Wiley)</li>
-                    <li>روش‌های ماتریسی در داده‌کاوی و شناسایی الگو (Lars Eldén)</li>
-                    <li>یادگیری عمیق با پایتون (تألیف François Chollet)</li>
-                </ul>
+        <!-- Portfolio & AI Visuals Grid -->
+        <h2 class="section-title"><i class="fas fa-images"></i> Featured Moments</h2>
+        <div class="photo-grid">
+            <div class="photo-card">
+                <!-- Replace with image 2 -->
+                <img src="20260807_185042.jpg" alt="Mohammad Abbasi Professional">
+                <div class="content">
+                    <h3>AI Engineering & System Architecture</h3>
+                    <p>Building scalable agentic frameworks, fine-tuning LLMs, and modernizing enterprise workflows.</p>
+                </div>
+            </div>
+            <div class="photo-card">
+                <!-- Replace with image 3 -->
+                <img src="20260807_184849.jpg" alt="Mohammad Abbasi Casual">
+                <div class="content">
+                    <h3>Research & Innovation</h3>
+                    <p>Focusing on Recommender Systems, Big Data Analytics, and Persian Speech Chatbots.</p>
+                </div>
             </div>
         </div>
 
-        <!-- ستون سمت راست -->
-        <div class="column-right">
-            <!-- مهارت ها -->
-            <div class="section">
-                <div class="section-title">مهارت ها</div>
-                <div class="skills">
-                    <div class="subsection-title">برنامه‌نویسی</div>
-                    <ul>
-                        <li>پایتون و نوت‌بوک آی‌پایتون (در زمینه یادگیری ماشین و یادگیری عمیق)</li>
-                        <li>R (مبتدی)</li>
-                        <li>جاوااسکریپت، HTML و CSS (سابقاً)</li>
-                        <li>مای‌اس‌کیوال (سابقاً)</li>
-                    </ul>
-
-                    <div class="subsection-title">یادگیری ماشین</div>
-                    <ul>
-                        <li>رگرسیون</li>
-                        <li>تحلیل خوشه‌بندی</li>
-                        <li>دسته‌بندی</li>
-                    </ul>
-
-                    <div class="subsection-title">یادگیری عمیق</div>
-                    <ul>
-                        <li>شبکه‌های عصبی</li>
-                        <li>CNN</li>
-                        <li>GNN</li>
-                        <li>RNN (مبتدی)</li>
-                        <li>GANs (مبتدی)</li>
-                        <li>رمزگذار و رمزگشا</li>
-                        <li>ترانسفورمرها (متبدی)</li>
-                        <li>...</li>
-                    </ul>
-
-                    <div class="subsection-title">نرم‌افزارها</div>
-                    <ul>
-                        <li>رپیدماینر</li>
-                        <li>Cvat</li>
-                        <li>Label Studio</li>
-                        <li>LMStudio</li>
-                        <li>LaTeX</li>
-                        <li>...</li>
-                    </ul>
-
-                    <div class="subsection-title">سیستم‌عامل‌ها</div>
-                    <ul>
-                        <li>لینوکس (حرفه‌ای)</li>
-                        <li>ویندوز</li>
-                    </ul>
-
-                    <div class="subsection-title">پلتفرم‌ها</div>
-                    <ul>
-                        <li>Anaconda</li>
-                        <li>NVIDIA™ NEMO</li>
-                        <li>گیت</li>
-                        <li>گیت‌هاب</li>
-                        <li>داکر</li>
-                        <li>LibRecommender (سیستم‌های پیشنهاددهنده)</li>
-                        <li>Cornac (سیستم‌های پیشنهاددهنده)</li>
-                    </ul>
-
-                    <div class="subsection-title">نرم افزار های کاربردی</div>
-                    <ul>
-                        <li>آفیس ( اکسل، ورد، پاورپوینت )</li>
-                        <li>کانوا</li>
-                        <li>آدوب فتوشاپ</li>
-                        <li>ادوب آدیشن</li>
-                        <li>آدوب پریمایر</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- علاقه مندی ها -->
-            <div class="section">
-                <div class="section-title">علاقه مندی ها</div>
-                <div class="interests">
-                    <div class="subsection-title">علاقه‌مندی‌های پژوهشی</div>
-                    <ul>
-                        <li>مدل‌های زبانی بزرگ</li>
-                        <li>سیستم‌های پیشنهاددهنده</li>
-                        <li>پردازش تصویر SAR و ISAR</li>
-                        <li>آینده‌پژوهی هوش مصنوعی</li>
-                        <li>سیاست‌گذاری در هوش مصنوعی</li>
-                        <li>صنعت 4.0</li>
-                    </ul>
-
-                    <div class="subsection-title">سرگرمی‌ها</div>
-                    <ul>
-                        <li>عکاسی</li>
-                        <li>دوچرخه‌سواری</li>
-                        <li>دویدن</li>
-                        <li>تئاتر</li>
-                        <li>سینما</li>
-                    </ul>
-
-                    <div class="subsection-title">زبان‌ها</div>
-                    <ul>
-                        <li>فارسی (زبان مادری)</li>
-                        <li>انگلیسی (مسلط)</li>
-                    </ul>
-                </div>
-            </div>
+        <!-- Skills Section -->
+        <h2 class="section-title" id="skills"><i class="fas fa-code"></i> Technical Expertise</h2>
+        <div class="skills-container">
+            <span class="skill-tag">LLMs (Qwen, LLaMA, Gemma)</span>
+            <span class="skill-tag">RAG & Agentic Systems</span>
+            <span class="skill-tag">LangChain & LangGraph</span>
+            <span class="skill-tag">n8n Automation</span>
+            <span class="skill-tag">ASR & TTS (Whisper, Mana)</span>
+            <span class="skill-tag">Python / FastAPI / PyTorch</span>
+            <span class="skill-tag">Docker / VLLM / Ollama</span>
+            <span class="skill-tag">PostgreSQL / SQL Server</span>
+            <span class="skill-tag">OpenCV & OCR</span>
         </div>
+
+        <!-- Education Section -->
+        <h2 class="section-title" id="education"><i class="fas fa-graduation-cap"></i> Education</h2>
+        <div class="card" style="margin-bottom: 20px;">
+            <h3>PhD in Artificial Intelligence</h3>
+            <div class="role">Tarbiat Modares University (2025 - Present)</div>
+            <p>Focus: Generative AI, Complex Networks, Big Data Analytics, Advanced Algorithms.</p>
+        </div>
+        <div class="card" style="margin-bottom: 20px;">
+            <h3>MSc in Artificial Intelligence</h3>
+            <div class="role">University of Isfahan (2022 - 2024)</div>
+            <p>Thesis: Healthy food recommender system via users' dietary-habit data mining.</p>
+        </div>
+        <div class="card">
+            <h3>BSc in Computer Science</h3>
+            <div class="role">University of Isfahan (2017 - 2022)</div>
+            <p>Graduated in top 15% of the class.</p>
+        </div>
+
     </div>
 
-    <hr>
+    <footer>
+        <div class="socials" style="margin-bottom: 15px;">
+            <a href="https://github.com/ma14ch" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="http://zilabs.ir" target="_blank"><i class="fas fa-globe"></i></a>
+        </div>
+        <p>© 2026 Mohammad Abbasi. Built for GitHub Pages.</p>
+    </footer>
 
+    <script>
+        // Dark/Light Theme Toggle
+        const toggleBtn = document.getElementById('themeToggle');
+        const icon = toggleBtn.querySelector('i');
+
+        toggleBtn.addEventListener('click', () => {
+            if (document.body.getAttribute('data-theme') === 'light') {
+                document.body.removeAttribute('data-theme');
+                icon.className = 'fas fa-moon';
+            } else {
+                document.body.setAttribute('data-theme', 'light');
+                icon.className = 'fas fa-sun';
+            }
+        });
+    </script>
 </body>
 </html>
