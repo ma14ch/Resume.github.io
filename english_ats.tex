@@ -1,0 +1,273 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Mohammad Abbasi — English resume, modern two-column layout
+% Compile with XeLaTeX.
+% NOTE: two columns plus icon glyphs keep the visual design but weaken
+% automated parsing; keep a single-column variant if a portal needs one.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[hmargin=1.3cm,vmargin=1.2cm]{geometry}
+\usepackage{fontspec}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{fontawesome5}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+% Liberation Sans is the Arial-metric clone available on this machine.
+% On a host without it, switch to Arial.
+\setmainfont{Liberation Sans}
+
+\definecolor{ink}{HTML}{002B7F}      % navy: name, section heads, company names
+\definecolor{accent}{HTML}{1F5FA8}   % blue: job titles, icons, rules
+\definecolor{bodytext}{HTML}{2B2B2B}
+\definecolor{muted}{HTML}{5F5F5F}
+
+\setlength{\parindent}{0pt}
+% soft hyphenation is allowed (ragged-right columns look gappy without it),
+% but never break at an existing hyphen so "fine-tuning" stays one token
+\hyphenpenalty=50
+\exhyphenpenalty=10000
+\emergencystretch=0.5em
+\raggedright
+
+\hypersetup{
+  pdftitle={Mohammad Abbasi - Resume},
+  pdfauthor={Mohammad Abbasi},
+  pdfsubject={AI Engineer, LLM and RAG systems},
+  pdfkeywords={AI Engineer, LLM, RAG, LangChain, LangGraph, n8n, ASR, TTS, OCR, PyTorch, Docker, vLLM}
+}
+
+%------------------------------------------------------------------ macros
+\newcommand{\sect}[1]{%
+  \par\addvspace{7pt}%
+  {\fontsize{10.5}{12}\selectfont\addfontfeatures{LetterSpace=7}\color{ink}\bfseries #1\par}%
+  \vspace{1pt}{\color{accent}\rule{\linewidth}{0.9pt}\par}%
+  \vspace{4.5pt}%
+}
+
+\newcommand{\role}[1]{\par\addvspace{6pt}{\fontsize{9.5}{11}\selectfont\color{accent}\bfseries #1\par}}
+\newcommand{\org}[1]{{\fontsize{9.5}{11}\selectfont\color{ink}\bfseries #1\par}}
+
+\newcommand{\dates}[1]{{\color{accent}\faCalendar}\hspace{3pt}#1}
+\newcommand{\place}[1]{{\color{accent}\faMapMarker*}\hspace{3pt}#1}
+\newcommand{\meta}[1]{{\fontsize{7.6}{9.4}\selectfont\color{muted}#1\par}}
+\newcommand{\metaspace}{\hspace{9pt}}
+
+\newcommand{\skillgroup}[2]{%
+  \par\vspace{4pt}%
+  {\fontsize{8.6}{10.4}\selectfont\color{accent}\bfseries #1\par}%
+  {\fontsize{8.2}{10.2}\selectfont\color{bodytext}#2\par}%
+}
+
+\setlist[itemize]{label={\color{accent}\scriptsize\textbullet},%
+  leftmargin=1.05em,labelsep=0.45em,itemsep=1.3pt,topsep=2.2pt,parsep=0pt,partopsep=0pt}
+
+\begin{document}
+
+%------------------------------------------------------------------ header
+\noindent
+\begin{minipage}[c]{0.80\linewidth}
+  {\fontsize{23}{26}\selectfont\addfontfeatures{LetterSpace=4}\color{ink}\bfseries MOHAMMAD ABBASI\par}
+  \vspace{2pt}
+  {\fontsize{11.5}{13}\selectfont\color{accent}\bfseries AI Engineer\par}
+  \vspace{4pt}
+  {\fontsize{8}{9.6}\selectfont\color{bodytext}%
+    {\color{accent}\faPhone*}\hspace{3pt}+98 910 609 1633\metaspace
+    {\color{accent}\faEnvelope}\hspace{3pt}\href{mailto:absi1377@hotmail.com}{absi1377@hotmail.com}\metaspace
+    {\color{accent}\faGlobe}\hspace{3pt}\href{http://zilabs.ir}{zilabs.ir}\par
+    \vspace{2pt}
+    {\color{accent}\faGithub}\hspace{3pt}\href{https://github.com/ma14ch}{github.com/ma14ch}\metaspace
+    {\color{accent}\faLinkedin}\hspace{3pt}\href{https://www.linkedin.com/in/ma14ch}{linkedin.com/in/ma14ch}\metaspace
+    {\color{accent}\faMapMarker*}\hspace{3pt}Tehran, Iran\par
+  }
+\end{minipage}\hfill
+\begin{minipage}[c]{2.6cm}
+  \centering
+  \begin{tikzpicture}
+    \clip (0,0) circle (1.15cm);
+    \node at (0,0) {\includegraphics[width=2.3cm]{photo.png}};
+  \end{tikzpicture}
+\end{minipage}
+
+%------------------------------------------------------------------ columns
+\vspace{13pt}
+\newsavebox{\colL}
+\newsavebox{\colR}
+\newlength{\colht}
+
+\newcommand{\twocols}[2]{%
+  \setlength{\colht}{\dimexpr\ht#1+\dp#1\relax}%
+  \ifdim\dimexpr\ht#2+\dp#2\relax>\colht
+    \setlength{\colht}{\dimexpr\ht#2+\dp#2\relax}%
+  \fi
+  \noindent\usebox{#1}\hfill
+  \rule[\dimexpr\ht#1-\colht\relax]{0.5pt}{\colht}\hfill
+  \usebox{#2}\par
+}
+
+
+\sbox{\colL}{%
+\begin{minipage}[t]{0.575\linewidth}
+{\fontsize{8.4}{10.2}\selectfont\color{bodytext}%
+
+\sect{EXPERIENCE}
+
+\role{AI Engineer}
+\org{Faragostar}
+\meta{\dates{Apr 2025 -- Present}\metaspace\place{Tehran, Iran (hybrid)}}
+\begin{itemize}
+\item Built a letter-authoring chatbot for Faragostar's correspondence-automation system using n8n.
+\item Developed an n8n-based RAG chatbot for intelligent document search.
+\item Built a query-optimization system to modernize the legacy search workflow using n8n.
+\item Developed an n8n-based automated customer-response system.
+\item Developed and optimized Persian RAG systems for document retrieval using LangChain and LangGraph.
+\item Implemented, improved, and deployed enterprise-scale OCR, summarizer, feature-extraction, and letter-writer services.
+\item Designed and improved text-to-speech and speech-to-text services through model fine-tuning and prompt optimization.
+\item Integrated and deployed language models (Qwen, Aya, Gemma, LLaMA) on Docker, Ollama, and vLLM infrastructure.
+\item Designed and implemented AgentCore and agentic-systems modules with long-term memory and interactive graphs.
+\item Managed and optimized infrastructure, including Docker networking, Kong API Gateway, PostgreSQL, and SQL Server.
+\item Fine-tuned language and speech models (Mana TTS and ASR) and designed training and evaluation pipelines.
+\item Documented all services, managed Git repositories, and cleaned up codebases and documentation.
+\end{itemize}
+
+\role{Technology Research Expert}
+\org{Vice Presidency for Science and Technology}
+\meta{\dates{Dec 2025 -- Present}\metaspace\place{Pardis Technology Park, Tehran, Iran}}
+\begin{itemize}
+\item Executive and administrative affairs.
+\item Project control and management.
+\item Supervision of civil-construction works.
+\item Technology monitoring and review of scientific and executive documents.
+\item Review of governance documents drafted by the implementing agency.
+\item Proposed governance-automation initiatives.
+\item Networking and relationship development.
+\item Implementation planning and facilitation for upstream policy documents.
+\end{itemize}
+
+\role{AI Specialist}
+\org{Demis}
+\meta{\dates{Feb 2025 -- Apr 2025}\metaspace\place{Isfahan, Iran}}
+\begin{itemize}
+\item Speech-to-text project.
+\item AI-powered medical assistant project.
+\end{itemize}
+
+\role{AI Specialist}
+\org{Entekhab Industrial Group (SnowaTec)}
+\meta{\dates{Nov 2023 -- Apr 2024}\metaspace\place{Isfahan, Iran}}
+\begin{itemize}
+\item Built a RAG system for product instruction manuals.
+\item Built a food recommender system delivered through a Telegram bot (public on GitHub).
+\item Performed feature extraction and named-entity recognition through language-model fine-tuning.
+\item Implemented text generation and feature extraction with large language models.
+\item Built translation models with Transformers (public on GitHub).
+\item Developed a food recommender system based on food ingredients.
+\item Applied ASR, TTS, large language models, and generative AI with NVIDIA NeMo.
+\item Collected and analyzed user reviews of Digikala and Amazon products (public on GitHub).
+\end{itemize}
+
+}
+\end{minipage}}
+
+\sbox{\colR}{%
+\begin{minipage}[t]{0.36\linewidth}
+{\fontsize{8.4}{10.2}\selectfont\color{bodytext}%
+
+\sect{SUMMARY}
+
+{\fontsize{8.2}{10.2}\selectfont
+AI engineer and PhD candidate in Artificial Intelligence at Tarbiat Modares University, with more than four years of industry experience building production natural-language systems in Persian. Works end to end: retrieval-augmented generation (RAG) pipelines, agentic architectures with long-term memory, OCR and document processing, speech recognition and synthesis fine-tuning, and deployment of open language models on Docker, Ollama and vLLM. Also experienced in technology monitoring, technical evaluation and governance documentation.\par}
+
+\sect{EDUCATION}
+
+\role{PhD in Artificial Intelligence}
+\org{Tarbiat Modares University}
+\meta{\dates{2025 -- Present}\metaspace\place{Tehran, Iran}}
+\begin{itemize}
+\item Coursework: Generative AI, Complex Networks, Big Data Analytics, AI Seminar, Advanced Algorithms.
+\end{itemize}
+
+\role{MSc in Artificial Intelligence}
+\org{University of Isfahan}
+\meta{\dates{2022 -- 2024}\metaspace\place{Isfahan, Iran}}
+\begin{itemize}
+\item Thesis: healthy food recommender system built by mining users' dietary habits.
+\item Coursework: Advanced Algorithms, Advanced Theory of Computation, Advanced AI, Machine Learning, Computational Data Mining, Deep Learning, Theoretical Foundations of Cryptography.
+\item Projects: Persian speech-to-speech chatbot; big-data recommender system (Two-Tower, DeepFM).
+\end{itemize}
+
+\role{BSc in Computer Science}
+\org{University of Isfahan}
+\meta{\dates{2017 -- 2022}\metaspace\place{Isfahan, Iran}}
+\begin{itemize}
+\item Coursework: algorithms, databases, operating systems, linear algebra, probability, numerical analysis, theory of computation, cryptography, coding theory, logic circuits.
+\item Ranked in the top 15\% of the graduating class.
+\end{itemize}
+
+}
+\end{minipage}}
+
+\twocols{\colL}{\colR}
+
+\newpage
+
+\sbox{\colL}{%
+\begin{minipage}[t]{0.575\linewidth}
+{\fontsize{8.4}{10.2}\selectfont\color{bodytext}%
+
+\role{Technology Monitoring Specialist}
+\org{Entekhab Industrial Group (SnowaTec)}
+\meta{\dates{Sep 2022 -- Nov 2023}\metaspace\place{Isfahan, Iran}}
+\begin{itemize}
+\item Monitored the artificial-intelligence centers of household-appliance companies (Bosch, Samsung, LG, and others).
+\item Examined the structure of AI platforms and online services of leading home-appliance companies.
+\item Conducted patent searches.
+\item Benchmarked smart home appliances and future trends.
+\item Benchmarked products in the home-appliance sector.
+\item Monitored enterprise AI tools.
+\end{itemize}
+
+\role{Content Creator and Website Designer}
+\org{Iran Smartech}
+\meta{\dates{2021 -- 2022}\metaspace\place{Isfahan, Iran}}
+\begin{itemize}
+\item Designed graphics and posters with Photoshop.
+\item Developed websites with WordPress.
+\end{itemize}
+
+\role{Website Designer}
+\org{Farda Sanjesh Sarmayeh (FSSco.)}
+\meta{\dates{2015 -- 2016}\metaspace\place{Isfahan, Iran}}
+\begin{itemize}
+\item Developed websites with WordPress.
+\end{itemize}
+
+}
+\end{minipage}}
+
+\sbox{\colR}{%
+\begin{minipage}[t]{0.36\linewidth}
+{\fontsize{8.4}{10.2}\selectfont\color{bodytext}%
+
+\sect{SKILLS}
+
+\skillgroup{LLM and Agentic AI}{RAG, AgentCore, Agentic Systems, Long-Term Memory, Prompt Engineering, LangChain, LangGraph, n8n}
+\skillgroup{Programming and Frameworks}{Python, FastAPI, Flask, Streamlit, JavaScript (Node.js), HTML/CSS, Bash, R}
+\skillgroup{Machine Learning}{PyTorch, TensorFlow, Hugging Face Transformers, Sentence Transformers, PEFT, LoRA, Flash Attention, Pandas, NumPy}
+\skillgroup{Models}{Qwen 2.5, Qwen 3, Qwen 2.5-VL, LLaMA 3, Gemma, Mistral, Aya, mT5, Whisper, GPT API, Cohere}
+\skillgroup{Speech and Vision}{ASR, TTS, OCR (Tesseract), OpenCV, NVIDIA NeMo}
+\skillgroup{MLOps and Deployment}{Docker, Docker Compose, Docker Swarm, Ollama, vLLM, Llama Factory, Kong API Gateway, Nginx, Apache, Cloudflare}
+\skillgroup{Databases}{PostgreSQL, SQL Server, pgAdmin}
+\skillgroup{Tools}{Git, GitHub, VS Code, Postman, Gradio, CVAT, Label Studio, LM Studio, LaTeX}
+\skillgroup{Platforms and Languages}{Linux, Windows, Microsoft Office, Photoshop, Canva \textbar{} Persian (native), English (fluent)}
+
+}
+\end{minipage}}
+
+\twocols{\colL}{\colR}
+
+
+\end{document}
