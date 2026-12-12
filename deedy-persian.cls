@@ -42,6 +42,8 @@
 %	FONTS AND PERSIAN (bidi/xepersian AFTER titlesec)
 %----------------------------------------------------------------------------------------
 
+\usepackage{graphicx} % Images (must precede bidi, which xepersian loads)
+\usepackage{tikz}      % Header photo clipping
 \usepackage{xepersian} % Required for Persian text and RTL layout
 
 \settextfont[Color=primary]{XB Niloofar} % Main Persian font
